@@ -1,61 +1,69 @@
-@font-face {
-    font-family: 'Merchant';
-    src: url('../fonts/Merchant.otf') format('truetype'); 
-    font-weight: normal;
-    font-style: normal;
+html,
+body {
+    background-color: var(--blue);
 }
 
 body {
-    background-color: #ECECEC;
-    background-color: #1E12C7;
-   
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
 }
 
 #title-container {
-    padding: 0px 20px;
+    position: relative;
+    z-index: 1;
+    padding: var(--top) var(--gutter) 0;
+    pointer-events: none;
 }
 
 #title {
-    color: #C30606;
-    color: #ECECEC;
+    width: max-content;
+    color: var(--paper);
+    font-family: var(--font-title);
     font-size: clamp(2rem, 4.5vw, 6rem);
-    font-family: "Merchant";
-    transition: transform 2s ease-out;
-}
-.move-title {
-    animation: moveCenterToLeft 3s ease-out forwards;
+    line-height: 1.15;
 }
 
+/* The fish sits in the exact middle of the screen */
 #img-container {
-    margin-top: 7%;
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 300px; 
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
 }
-
-
+#fish-link {
+    display: block;
+    width: clamp(300px, 40vw, 640px);
+    /* The picture has empty space above and below the fish: only the fish is clickable */
+    clip-path: inset(32% 0);
+}
+#fish-link:focus-visible {
+    outline-offset: -4px;
+    color: var(--paper);
+}
 #img {
-    /* width: clamp(200px, 40vw, 600px); */
-    width: clamp(300px, 40vw, 600px);
+    display: block;
+    width: 100%;
     height: auto;
-    cursor: pointer;
-    transition: transform 2s ease-out; 
+    transition: transform 0.7s var(--ease);
 }
-.move-img {
-    animation: moveCenterToLeft 2s ease-out forwards;
-}
-
-@keyframes moveCenterToLeft {
-    0% {
-        transform: translateX(0);
-    }
-    100% {
-        transform: translateX(-180%);
+@media (hover: hover) {
+    #fish-link:hover #img {
+        transform: translateX(-2.5%);
     }
 }
 
-
-
-
+/* Click: the fish and the title swim off the left edge together */
+.leaving #fish-link {
+    animation: swim-fish 1s cubic-bezier(0.55, 0, 0.85, 0.4) forwards;
+}
+.leaving #title {
+    animation: swim-title 1s cubic-bezier(0.55, 0, 0.85, 0.4) forwards;
+}
+@keyframes swim-fish {
+    to { transform: translateX(calc(-50vw - 50%)); }
+}
+@keyframes swim-title {
+    to { transform: translateX(calc(-100% - var(--gutter))); }
+}

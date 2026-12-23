@@ -4,34 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inside Diederick Kraaijeveld's Practice</title>
-    <link rel="icon" href="../images/header.png" type="image/png">
+    <link rel="icon" href="../images/web/header-icon.png" type="image/png">
+    <link rel="preload" href="../fonts/Merchant.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../fonts/naprez.woff2" as="font" type="font/woff2" crossorigin>
+    <meta name="theme-color" content="#ECECEC">
+    <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/film1.css">
 </head>
 <body>
 
-    <div id="header-container">
-        <div class="button">
-        </div>
+    <header class="page-header">
+        <h1>I, Wood: Inside Diederick Kraaijeveld's Practice <br>[short-doc concept reel]</h1>
+        <a href="../pages/portfolio.html" id="close" aria-label="Back to portfolio"><span class="close-symbol"></span></a>
+    </header>
     
-        <div id="title-container">
-            <h1>I, Wood: Inside Diederick Kraaijeveld's Practice <br>[short-doc concept reel]</h1>
-        </div>
     
-        <div class="button">
-            <a href="../pages/portfolio.html" id="close">
-                <span class="close-symbol">×</span>
-            </a>
-        </div>
+    <div id="video-container" class="video-wrapper" data-video="yr7ShxsfpjI">
+        <img id="video" src="../images/web/iwood/Photo14-2000.webp" srcset="../images/web/iwood/Photo14-1000.webp 1000w, ../images/web/iwood/Photo14-2000.webp 2000w" sizes="(max-width: 700px) 100vw, (min-width: 1080px) 1000px, 93vw" width="2000" height="1494" fetchpriority="high" alt="Click to watch video">
+        <button class="play-button" type="button" aria-label="Play video"></button>
     </div>
-    
-    
-    <div id="video-container" class="video-wrapper">
-        <img id="video" src="../images/iwood/Photo14.png" alt="Click to watch video" style="height: auto; display: block;">>
-        <div class="play-button"></div>
-    </div>
-
-
-
 
     <div id="text-container">
         <div class="text" >
@@ -65,35 +56,21 @@
 
     <div id="images">
         <div id="images-slide">
-            <img src="../images/iwood/Photo1.png" alt="">
-            <img src="../images/iwood/Photo2.png" alt="">
-            <img src="../images/iwood/Photo3.png" alt="">
-            <img src="../images/iwood/Photo4.png" alt="">
-            <img src="../images/iwood/Photo5.png" alt="">
-            <img src="../images/iwood/Photo6.png" alt="">
-            <img src="../images/iwood/Photo7.png" alt="">
-            <img src="../images/iwood/Photo8.png" alt="">
-            <img src="../images/iwood/Photo9.png" alt="">
-            <img src="../images/iwood/Photo10.png" alt="">
-
-            <img src="../images/iwood/Photo11.png" alt="">
-            <img src="../images/iwood/Photo12.png" alt="">
-            <img src="../images/iwood/Photo13.png" alt="">
-            <img src="../images/iwood/Photo1.png" alt="">
-            <img src="../images/iwood/Photo2.png" alt="">
-            <img src="../images/iwood/Photo3.png" alt="">
-            <img src="../images/iwood/Photo4.png" alt="">
-            <img src="../images/iwood/Photo5.png" alt="">
-            <img src="../images/iwood/Photo6.png" alt="">
-            <img src="../images/iwood/Photo7.png" alt="">
-            
-      
+            <img src="../images/web/iwood/Photo1.webp" width="1000" height="747" decoding="async" fetchpriority="low" alt="">
+            <img src="../images/web/iwood/Photo2.webp" width="1000" height="747" decoding="async" fetchpriority="low" alt="">
+            <img src="../images/web/iwood/Photo3.webp" width="1000" height="747" decoding="async" fetchpriority="low" alt="">
+            <img src="../images/web/iwood/Photo4.webp" width="1000" height="747" decoding="async" fetchpriority="low" alt="">
+            <img src="../images/web/iwood/Photo5.webp" width="1000" height="747" decoding="async" fetchpriority="low" alt="">
+            <img src="../images/web/iwood/Photo6.webp" width="1000" height="747" decoding="async" fetchpriority="low" alt="">
+            <img src="../images/web/iwood/Photo7.webp" width="1000" height="747" decoding="async" fetchpriority="low" alt="">
+            <img src="../images/web/iwood/Photo8.webp" width="1000" height="747" decoding="async" fetchpriority="low" alt="">
+            <img src="../images/web/iwood/Photo9.webp" width="1000" height="747" decoding="async" fetchpriority="low" alt="">
+            <img src="../images/web/iwood/Photo10.webp" width="1000" height="747" decoding="async" fetchpriority="low" alt="">
+            <img src="../images/web/iwood/Photo11.webp" width="1000" height="747" decoding="async" fetchpriority="low" alt="">
+            <img src="../images/web/iwood/Photo12.webp" width="1000" height="747" decoding="async" fetchpriority="low" alt="">
+            <img src="../images/web/iwood/Photo13.webp" width="1000" height="747" decoding="async" fetchpriority="low" alt="">
         </div>
     </div>
-
-
-
-
 
     <div id="links-container">
         <div class="links" id="left">
@@ -116,29 +93,12 @@
         </div>
     </div>
 
-
-
     <div id="copy-contaiener">
         <p > &copy; Copyright 2025 Barbare Saikodze. All rights reserved. </p>
     </div>
     <script src="../js/image_slide.js"></script>
 
-    <script>
-        function playVideo() {
-            const container = document.getElementById("video-container");
-            container.innerHTML = `
-            // <iframe class="responsive-video"
-            //         src="https://www.youtube.com/embed/yr7ShxsfpjI"
-            //         frameborder="0"
-            //         allow="autoplay; encrypted-media"
-            //         allowfullscreen>
-            // </iframe>`;
-        }
-        document.getElementById("video").addEventListener("click", playVideo);
-        document.querySelector(".play-button").addEventListener("click", playVideo);
-    </script>
-
-
+    <script src="../js/video.js"></script>
 
 </body>
 </html>

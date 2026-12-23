@@ -4,34 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>New Years Eve</title>
-    <link rel="icon" href="../images/header.png" type="image/png">
+    <link rel="icon" href="../images/web/header-icon.png" type="image/png">
+    <link rel="preload" href="../fonts/Merchant.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../fonts/naprez.woff2" as="font" type="font/woff2" crossorigin>
+    <meta name="theme-color" content="#ECECEC">
+    <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/film1.css">
 </head>
 <body>
 
-    <div id="header-container">
-        <div class="button">
-        </div>
+    <header class="page-header">
+        <h1>New Years Eve <br>[odd media folder]</h1>
+        <a href="../pages/portfolio.html" id="close" aria-label="Back to portfolio"><span class="close-symbol"></span></a>
+    </header>
     
-        <div id="title-container">
-            <h1>New Years Eve <br>[odd media folder]</h1>
-        </div>
     
-        <div class="button">
-            <a href="../pages/portfolio.html" id="close">
-                <span class="close-symbol">×</span>
-            </a>
-        </div>
+    <div id="video-container" class="video-wrapper" data-video="3zfIJ1gl91c">
+        <img id="video" src="../images/web/new_year/VideoCover-2000.webp" srcset="../images/web/new_year/VideoCover-1000.webp 1000w, ../images/web/new_year/VideoCover-2000.webp 2000w" sizes="(max-width: 700px) 100vw, (min-width: 1080px) 1000px, 93vw" width="2000" height="1497" fetchpriority="high" alt="Click to watch video">
+        <button class="play-button" type="button" aria-label="Play video"></button>
     </div>
-    
-    
-    <div id="video-container" class="video-wrapper">
-        <img id="video" src="../images/new_year/VideoCover.png" alt="Click to watch video">
-        <div class="play-button"></div>
-    </div>
-
-
-
 
     <div id="text-container">
         <div class="text" >
@@ -47,35 +38,18 @@
 
     <div id="images">
         <div id="images-slide">
-            <img src="../images/new_year/newyear2.png" alt="">
-            <img src="../images/new_year/newyear3.png" alt="">
-            <img src="../images/new_year/newyear4.png" alt="">
-            <img src="../images/new_year/newyear5.png" alt="">
-            <img src="../images/new_year/newyear6.png" alt="">
-            <img src="../images/new_year/newyear7.png" alt="">
-            <img src="../images/new_year/newyear8.png" alt="">
-            <img src="../images/new_year/newyear9.png" alt="">
-            <img src="../images/new_year/newyear10.png" alt="">
-            <img src="../images/new_year/newyear11.png" alt="">
-
-
-            <img src="../images/new_year/newyear2.png" alt="">
-            <img src="../images/new_year/newyear3.png" alt="">
-            <img src="../images/new_year/newyear4.png" alt="">
-            <img src="../images/new_year/newyear5.png" alt="">
-            <img src="../images/new_year/newyear6.png" alt="">
-            <img src="../images/new_year/newyear7.png" alt="">
-            <img src="../images/new_year/newyear8.png" alt="">
-            <img src="../images/new_year/newyear9.png" alt="">
-            <img src="../images/new_year/newyear10.png" alt="">
-            <img src="../images/new_year/newyear11.png" alt="">
-            
+            <img src="../images/web/new_year/newyear2.webp" width="1000" height="750" decoding="async" fetchpriority="low" alt="">
+            <img src="../images/web/new_year/newyear3.webp" width="1000" height="746" decoding="async" fetchpriority="low" alt="">
+            <img src="../images/web/new_year/newyear4.webp" width="1000" height="725" decoding="async" fetchpriority="low" alt="">
+            <img src="../images/web/new_year/newyear5.webp" width="1000" height="721" decoding="async" fetchpriority="low" alt="">
+            <img src="../images/web/new_year/newyear6.webp" width="1000" height="721" decoding="async" fetchpriority="low" alt="">
+            <img src="../images/web/new_year/newyear7.webp" width="1000" height="722" decoding="async" fetchpriority="low" alt="">
+            <img src="../images/web/new_year/newyear8.webp" width="1000" height="746" decoding="async" fetchpriority="low" alt="">
+            <img src="../images/web/new_year/newyear9.webp" width="1000" height="748" decoding="async" fetchpriority="low" alt="">
+            <img src="../images/web/new_year/newyear10.webp" width="1000" height="749" decoding="async" fetchpriority="low" alt="">
+            <img src="../images/web/new_year/newyear11.webp" width="1000" height="749" decoding="async" fetchpriority="low" alt="">
         </div>
     </div>
-
-
-
-
 
     <div id="links-container">
         <div class="links" id="left">
@@ -98,27 +72,12 @@
         </div>
     </div>
 
-
-
     <div id="copy-contaiener">
         <p > &copy; Copyright 2025 Barbare Saikodze. All rights reserved. </p>
     </div>
     <script src="../js/image_slide.js"></script>
 
-    <script>
-        function playVideo() {
-            const container = document.getElementById("video-container");
-            container.innerHTML = `
-            <iframe class="responsive-video"
-                src="https://www.youtube.com/embed/3zfIJ1gl91c"
-                allow="autoplay; encrypted-media" allowfullscreen>
-            </iframe>`;
-        }
-        document.getElementById("video").addEventListener("click", playVideo);
-        document.querySelector(".play-button").addEventListener("click", playVideo);
-    </script>
-
-
+    <script src="../js/video.js"></script>
 
 </body>
 </html>

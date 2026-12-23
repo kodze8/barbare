@@ -4,52 +4,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio</title>
-    <link rel="icon" href="../images/header.png" type="image/png">
+    <link rel="icon" href="../images/web/header-icon.png" type="image/png">
+    <link rel="preload" href="../fonts/Merchant.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../fonts/rooms.woff2" as="font" type="font/woff2" crossorigin>
+    <meta name="theme-color" content="#1E12C7">
+    <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/portfolio2.css">
 </head>
 <body>
-    <div id="title-container" style=" position: relative; text-align: center; margin-top: 2%;">
-    <h1 id="title">films, prints, sights</h1>
+    <header class="page-header">
+        <h1 id="title">films, prints, sights</h1>
+        <button id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="side-menu">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
 
-    <div id="menu-toggle" onclick="toggleMenu()"
-        style=" position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
-            width: 30px; height: 24px; cursor: pointer; display: flex; flex-direction: column;
-            justify-content: center; align-items: center; gap: 4px; margin-top: -2%; margin-right: 0%;">
-        <span style="height: 3px; width: 100%; background: #ECECEC; transition: 0.3s;"></span>
-        <span style="height: 3px; width: 100%; background: #ECECEC; transition: 0.3s;"></span>
-        <span style="height: 3px; width: 100%; background: #ECECEC; transition: 0.3s;"></span>
-    </div>
-    </div>
-
-
-    <!-- Side Menu -->
-    <div id="side-menu"
-            style="position: fixed; top: 0; right: -100vw; height: 100vh; width: 100vw; background: #ECECEC;
-                    box-shadow: -2px 0 5px rgba(0,0,0,0.3); transition: right 0.3s ease; z-index: 999;">
-
-        <!-- Close Button -->
-        <span onclick="toggleMenu()"
-                style="position: absolute; top: 20px; right: 30px; font-size: 2rem; cursor: pointer;">×</span>
-
-        <div id="item-container">
-            <ul>
-                <li><a href="../index.html">Home</a></li>
-                <li><a href="../images/cv.pdf">Resume</a></li>
-                <li><a href="../pages/error.html">Reasons not to hire me</a></li>
-                <li><a href="mailto:barbaresaikodze@gmail.com">Get in touch</a></li>
-            </ul>
-        </div>
-    </div>
-
-    <script>
-        function toggleMenu() {
-            const menu = document.getElementById("side-menu");
-            menu.style.right = menu.style.right === "0px" ? "-100vw" : "0px";
-        }
-    </script>
-
-
-
+    <nav id="side-menu">
+        <ul>
+            <li style="--i: 0"><a href="../index.html">Home</a></li>
+            <li style="--i: 1"><a href="../images/cv.pdf">Resume</a></li>
+            <li style="--i: 2"><a href="../pages/error.html">Reasons not to hire me</a></li>
+            <li style="--i: 3"><a href="mailto:barbaresaikodze@gmail.com">Get in touch</a></li>
+        </ul>
+    </nav>
 
     <div class="banner">
         <div class="slider" style="--quantity: 6">
@@ -57,7 +34,7 @@
             <!-- BREDA PHOTO -->
             <div class="item"  style="--position: 1">
                 <a href="breda_photo.html" class="img-link">
-                    <img class="img" src="../images/foto1.jpg" alt="">
+                    <img class="img" src="../images/web/foto1-card.webp" width="1440" height="960" fetchpriority="high" alt="">
                 </a>
                 <div class="overlay-text">
                     <p>BREDA PHOTO x ITP<br>[feature video]</p>
@@ -65,20 +42,20 @@
             </div>
             
 
-            <!-- INSIGHT MAGAZINE -->
+            <!-- THE VOORWAARTS TIMEZONE -->
             <div class="item" style="--position: 2">
-                <a href="insight.html" class="img-link">
-                    <img class="img" src="../images/foto2.jpeg" alt="">
+                <a href="voorwaarts_timezone.html" class="img-link">
+                    <img class="img" src="../images/web/voorwaarts/main-card.webp" width="1200" height="960" alt="">
                 </a>
                 <div class="overlay-text">
-                    <p>INSIGHT<br>[magazine]</p>
+                    <p>THE VOORWAARTS TIMEZONE<br>[campaign]</p>
                 </div>
             </div>
 
             <!-- NEW YEAR -->
             <div class="item" style="--position: 3">
                 <a href="new_year.html" class="img-link">
-                    <img class="img" src="../images/foto3.png" alt="">
+                    <img class="img" src="../images/web/foto3-card.webp" width="1287" height="960" alt="">
                 </a>
                 <div class="overlay-text">
                     <p>NEW YEARS EVE<br>[odd media folder]</p>
@@ -89,7 +66,7 @@
             <!-- NEVER TOO OLD -->
             <div class="item"  style="--position: 4">
                 <a href="never_too_old.html" class="img-link">
-                    <img class="img" src="../images/foto4.jpg" alt="">
+                    <img class="img" src="../images/web/foto4-card.webp" width="1200" height="1167" alt="">
                 </a>
                 <div class="overlay-text">
                     <p>NEVER TOO OLD<br>[short film]</p>
@@ -99,7 +76,7 @@
             <!-- CRUSH DISPATCH -->
             <div class="item" style="--position: 5">
                 <a href="crush_dispatch.html" class="img-link">
-                    <img class="img" src="../images/foto5.png" alt="">
+                    <img class="img" src="../images/web/foto5-card.webp" width="1446" height="960" alt="">
                 </a>
                 <div class="overlay-text">
                     <p>CRUSH DISPATCH<br>[website]</p>
@@ -109,7 +86,7 @@
             <!-- I WOOD -->
             <div class="item" style="--position: 6">
                 <a href="i_wood.html" class="img-link">
-                    <img class="img" src="../images/iwood/Photo2.png" alt="">
+                    <img class="img" src="../images/web/iwood/Photo2-card.webp" width="1285" height="960" alt="">
                 </a>
                 <div class="overlay-text">
                     <p>I, WOOD: INSIDE DIEDERICK KRAAIJEVELD’S PRACTICE<br>[short documentary]</p>
@@ -118,12 +95,8 @@
         </div>
     </div>
     
-<!-- 
-    <div>
-        <a href="error.html">why you shoudl not hire me</a>
-    </div> -->
 
-    <p id="text"></p>
+    <p id="text" aria-hidden="true"></p>
 
     <script src="../js/portfolio2.js"></script>
     

@@ -1,0 +1,183 @@
+/* Shared by every page: fonts, colours, sizes, header, footer, page changes */
+
+@font-face {
+    font-family: 'Merchant';
+    src: url('../fonts/Merchant.woff2') format('woff2');
+    font-display: block;
+}
+@font-face {
+    font-family: 'Napzer';
+    src: url('../fonts/naprez.woff2') format('woff2');
+    font-display: block;
+}
+@font-face {
+    font-family: 'Marvin';
+    src: url('../fonts/marvin.woff2') format('woff2');
+    font-display: block;
+}
+@font-face {
+    font-family: 'Rooms';
+    src: url('../fonts/rooms.woff2') format('woff2');
+    font-display: block;
+}
+
+:root {
+    --blue: #1E12C7;
+    --red: #C30606;
+    --paper: #ECECEC;
+
+    --font-title: 'Merchant', monospace;
+    --font-label: 'Rooms', sans-serif;
+    /* Napzer only has letters: digits and punctuation come from the next font */
+    --font-text: 'Napzer', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+    /* One side margin and one icon size for every page */
+    --gutter: clamp(20px, 3.5vw, 56px);
+    --top: clamp(14px, 2vw, 32px);
+    --icon: 40px;
+
+    /* Text sizes, growing evenly from phone to desktop */
+    --text-small: clamp(0.75rem, 0.7rem + 0.2vw, 0.875rem);
+    --text-link: clamp(0.9375rem, 0.88rem + 0.25vw, 1.125rem);
+    --text-body: clamp(1rem, 0.93rem + 0.3vw, 1.25rem);
+
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Phones: smaller icon and links */
+@media (max-width: 700px) {
+    :root {
+        --icon: 32px;
+        --text-link: 0.875rem;
+    }
+    /* The icon looks smaller but stays just as easy to tap */
+    #menu-toggle::after,
+    #close::after {
+        content: '';
+        position: absolute;
+        inset: -8px;
+    }
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    background-color: var(--paper);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+}
+
+h1, p, ul {
+    margin: 0;
+    padding: 0;
+}
+
+:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
+/* Header: the title is always centred, the icon always in the same corner */
+.page-header {
+    display: grid;
+    grid-template-columns: var(--icon) minmax(0, 1fr) var(--icon);
+    column-gap: 4px;
+    align-items: center;
+    padding: var(--top) var(--gutter) 0;
+}
+.page-header h1 {
+    grid-column: 2;
+    font-family: var(--font-title);
+    font-weight: normal;
+    line-height: 1.15;
+    text-align: center;
+    text-wrap: balance;
+    -webkit-text-stroke: 0.035em currentColor;
+}
+
+/* Text links: the underline fades in while the letters lean over */
+.links a,
+#error-text a {
+    display: inline-block;
+    color: var(--red);
+    text-decoration: underline transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color 0.3s ease, transform 0.4s var(--ease);
+}
+@media (hover: hover) {
+    .links a:hover,
+    #error-text a:hover {
+        text-decoration-color: currentColor;
+        transform: skewX(-9deg);
+    }
+}
+
+/* Footer */
+#links-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 var(--gutter);
+    font-family: var(--font-text);
+    font-size: var(--text-link);
+    line-height: 1.6;
+}
+#right {
+    display: flex;
+    gap: clamp(12px, 4vw, 64px);
+}
+#right > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    white-space: nowrap;
+}
+#copy-contaiener {
+    padding: clamp(40px, 6vw, 80px) var(--gutter) 20px;
+    color: var(--red);
+    font-family: var(--font-text);
+    font-size: var(--text-small);
+    text-align: center;
+}
+
+/* Touch: links get more height so they are easy to tap */
+@media (hover: none) {
+    #links-container {
+        line-height: 2.1;
+    }
+}
+
+/* Pages dissolve into each other instead of flashing */
+@view-transition {
+    navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 0.35s;
+}
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none !important;
+    }
+}

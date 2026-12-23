@@ -1,29 +1,16 @@
-const img = document.getElementById('img');
-const title = document.getElementById('title');
+const fishLink = document.getElementById('fish-link');
+const SWIM_TIME = 1000; // same as the animation in home.css
 
-function triggerAnimationAndRedirect() {
-    img.classList.add('move-img');
-    title.classList.add('move-title');
+fishLink.addEventListener('click', (e) => {
+    // Let "open in new tab" and similar work normally
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (document.body.classList.contains('leaving')) return;
 
-    setTimeout(function() {
-        window.location.href = "./pages/portfolio.html";
-    }, 1500);
-}
+    document.body.classList.add('leaving');
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setTimeout(() => { location.href = fishLink.href; }, calm ? 0 : SWIM_TIME);
+});
 
-
-img.addEventListener('click', triggerAnimationAndRedirect);
-// img.addEventListener('keydown', function(event) {
-//     txt.textContent = event.code
-//     if (event.key === ' ' || event.code === 'Space') {
-//         event.preventDefault();
-//         triggerAnimationAndRedirect();
-//     }
-// })
-
-// document.addEventListener('keydown', function(event) {
-//     txt.textContent = event.code
-//     if (event.key === ' ' || event.code === 'Space') {
-//         event.preventDefault();
-//         triggerAnimationAndRedirect();
-//     }
-// })
+// Coming back with the Back button: put the fish and title back in place
+window.addEventListener('pageshow', () => document.body.classList.remove('leaving'));
