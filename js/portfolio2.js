@@ -3,7 +3,10 @@
 const banner = document.querySelector('.banner');
 const slider = document.querySelector('.slider');
 const items = [...document.querySelectorAll('.item')];
-const caption = document.getElementById('text');
+const names = [...document.querySelectorAll('.name')];
+const list = document.getElementById('list');
+const buttons = [...list.querySelectorAll('button')];
+const balls = [...list.querySelectorAll('.ball')];
 
 const STEP = 360 / items.length;    // degrees between two projects
 const WHEEL_SPEED = 0.2;            // degrees per pixel scrolled
@@ -40,6 +43,8 @@ function draw() {
         item.style.setProperty('--lift', near * near * (3 - 2 * near));
     });
 
+    drawBall();
+
     // The name waits until the picture has arrived
     slider.classList.toggle('turning', Math.abs(((angle % STEP) + STEP * 1.5) % STEP - STEP / 2) > LEAN + 4);
 
@@ -47,23 +52,45 @@ function draw() {
     if (index !== frontIndex) showName(index);
 }
 
-let nameTimer = 0;
 function showName(index) {
-    const isFirst = frontIndex === -1;
     frontIndex = index;
     items.forEach((item, i) => item.classList.toggle('front', i === index));
-    const name = items[index].querySelector('.overlay-text p').innerHTML;
-    clearTimeout(nameTimer);
-    if (isFirst) {
-        caption.innerHTML = name;
-        return;
-    }
-    caption.classList.add('changing');
-    nameTimer = setTimeout(() => {
-        caption.innerHTML = name;
-        caption.classList.remove('changing');
-    }, 180);
+    names.forEach((name, i) => name.classList.toggle('current', i === index));
+    buttons.forEach((button, i) => button.setAttribute('aria-current', i === index));
 }
+
+/* The ball rolls along the line exactly as far as the carousel turns.
+   Past the last project it shrinks away and grows back at the other end:
+   that takes two balls, one leaving while the other arrives */
+let line;
+function measureLine() {
+    const first = buttons[0];
+    line = {
+        left: first.offsetLeft,
+        top: first.offsetTop + 1,
+        part: first.offsetWidth,
+        // Computers: above the start of each name. Phones: middle of each part
+        anchor: innerWidth > 800 ? 10 : first.offsetWidth / 2,
+    };
+}
+let ballAngle = null;
+function drawBall() {
+    if (!line) measureLine();
+    const count = items.length;
+    const speed = ballAngle === null ? 0 : Math.min(Math.abs(angle - ballAngle) / 9, 1);
+    ballAngle = angle;
+    const place = (((-angle / STEP + 0.5) % count) + count) % count - 0.5; // -0.5 to 5.5
+    [place, place > count / 2 ? place - count : place + count].forEach((at, i) => {
+        const outside = Math.max(0, -at, at - (count - 1));
+        const size = Math.max(0, 1 - outside / 0.6);
+        const x = line.left + Math.min(Math.max(at * line.part + line.anchor, 0), count * line.part);
+        balls[i].style.transform = `translate(${x}px, ${line.top}px) scale(${size * (1 + speed * 0.9)}, ${size * (1 - speed * 0.35)})`;
+    });
+}
+window.addEventListener('resize', () => {
+    measureLine();
+    drawBall();
+});
 
 // Based on elapsed time, so it moves the same on every screen
 function tick(now) {
@@ -195,6 +222,8 @@ banner.addEventListener('click', (e) => {
     const fromKeyboard = e.detail === 0;
     if (index !== -1 && (index === frontIndex || fromKeyboard)) {
         sessionStorage.setItem('lastProject', index);
+        // This picture becomes the big one on the next page
+        items[index].querySelector('img').style.viewTransitionName = 'hero';
         return;
     }
     e.preventDefault();
@@ -227,25 +256,18 @@ if (lastProject !== null && items[lastProject]) {
     turnTo(0);
 }
 draw();
-
-/* ---------- Menu ---------- */
-
-const menuButton = document.getElementById('menu-toggle');
-
-function menuIsOpen() {
-    return document.body.classList.contains('menu-open');
-}
-function setMenu(open) {
-    document.body.classList.toggle('menu-open', open);
-    menuButton.setAttribute('aria-expanded', open);
-    menuButton.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    banner.inert = open;
-}
-menuButton.addEventListener('click', () => setMenu(!menuIsOpen()));
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') setMenu(false);
+window.addEventListener('pageshow', () => {
+    items.forEach((item) => { item.querySelector('img').style.viewTransitionName = ''; });
 });
-// Coming back with the Back button: start with the menu closed
-window.addEventListener('pageshow', (e) => {
-    if (e.persisted) setMenu(false);
+
+/* Phones: the name and text open the project too */
+document.getElementById('names').addEventListener('click', () => {
+    if (!wasDragged && innerWidth <= 800) items[frontIndex].querySelector('.img-link').click();
+});
+
+/* The list under the carousel */
+buttons.forEach((button, index) => {
+    button.addEventListener('click', () => {
+        if (!wasDragged) bringToFront(index);
+    });
 });

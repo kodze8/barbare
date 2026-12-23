@@ -3,102 +3,99 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio</title>
-    <link rel="icon" href="../images/web/header-icon.png" type="image/png">
+    <title>films, prints, sights | Barbare Saikodze</title>
+    <meta name="description" content="Films, campaigns and other things by Barbare Saikodze.">
+    <meta property="og:title" content="films, prints, sights | Barbare Saikodze">
+    <meta property="og:description" content="Films, campaigns and other things by Barbare Saikodze.">
+    <meta property="og:image" content="https://hellobarbare.com/images/web/share/home.jpg">
+    <meta property="og:url" content="https://hellobarbare.com/pages/portfolio.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../images/web/sardine-icon.png" type="image/png">
     <link rel="preload" href="../fonts/Merchant.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../fonts/rooms.woff2" as="font" type="font/woff2" crossorigin>
     <meta name="theme-color" content="#1E12C7">
-    <link rel="stylesheet" href="../css/base.css?v=6d3e63e6">
-    <link rel="stylesheet" href="../css/portfolio2.css?v=048d5877">
+    <link rel="stylesheet" href="../css/base.css?v=3dbb8bbc">
+    <link rel="stylesheet" href="../css/portfolio2.css?v=85cd343d">
 </head>
 <body>
-    <header class="page-header">
-        <h1 id="title">films, prints, sights</h1>
-        <button id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="side-menu">
-            <span></span><span></span><span></span>
-        </button>
+    <header class="nav">
+        <a class="nav-home" href="../index.html"><img src="../images/web/sardine.webp" width="1080" height="810" alt="">Barbare Saikodze</a>
+        <button id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+        <nav id="menu">
+            <ul>
+                <li><a href="portfolio.html" aria-current="page">films, prints, sights</a></li>
+                <li><a href="error.html">Reasons not to hire me</a></li>
+                <li><a href="../images/cv.pdf?v=60657814">Resume</a></li>
+                <li><a href="mailto:barbaresaikodze@gmail.com">Get in touch</a></li>
+            </ul>
+        </nav>
     </header>
 
-    <nav id="side-menu">
-        <ul>
-            <li style="--i: 0"><a href="../index.html">Home</a></li>
-            <li style="--i: 1"><a href="../images/cv.pdf?v=60657814">Resume</a></li>
-            <li style="--i: 2"><a href="../pages/error.html">Reasons not to hire me</a></li>
-            <li style="--i: 3"><a href="mailto:barbaresaikodze@gmail.com">Get in touch</a></li>
-        </ul>
-    </nav>
+    <main>
+        <h1 class="sr">films, prints, sights</h1>
 
-    <div class="banner">
-        <div class="slider" style="--quantity: 6">
+        <div id="names" aria-hidden="true">
+            <div class="name"><span>Voorwaarts</span><span>Timezone</span><small>[campaign] Copywriter<br><i>1st place, YoungDogs</i><em>A shared timezone for the Dutch armed forces, one hour ahead of Dutch time.</em><u>See the project</u></small></div>
+            <div class="name"><span>Never</span><span>Too Old</span><small>[short film] Director<br><i>Best Director, BUas Short Film Festival</i><em>Professor Turner loses the perfect gift for his wife on the way to their date.</em><u>See the project</u></small></div>
+            <div class="name"><span>Crush</span><span>Dispatch</span><small>[website] Design and copywriting<em>Anonymous luv-mail. All you need is an e-mail address and a pinch of courage.</em><u>See the project</u></small></div>
+            <div class="name"><span>I,</span><span>Wood</span><small>[short documentary] Director and cinematographer<em>Inside the life and the studio of Diederick Kraaijeveld, a Dutch artist who works in reclaimed wood.</em><u>See the project</u></small></div>
+            <div class="name one-word"><span>Breda</span><span>Photo</span><small>[feature video] Director<em>A feature video for BredaPhoto and its International Talent Program.</em><u>See the project</u></small></div>
+            <div class="name"><span>New Year’s</span><span>Eve</span><small>[odd media folder] Camera and edit<em>One minute back home in Georgia.</em><u>See the project</u></small></div>
+        </div>
 
-            <!-- BREDA PHOTO -->
-            <div class="item"  style="--position: 1">
-                <a href="breda_photo.html" class="img-link">
-                    <img class="img" src="../images/web/foto1-card.webp" width="1440" height="960" fetchpriority="high" alt="">
-                </a>
-                <div class="overlay-text">
-                    <p>BREDA PHOTO x ITP<br>[feature video]</p>
+        <div class="banner">
+            <div class="slider" style="--quantity: 6">
+                <div class="item whole" style="--position: 1; --back: #F0F0F0">
+                    <a href="voorwaarts_timezone.html" class="img-link" aria-label="The Voorwaarts Timezone, campaign">
+                        <img src="../images/web/voorwaarts/main-card.webp" width="1200" height="960" fetchpriority="high" alt="">
+                    </a>
+                    <p class="item-label"><span>Copywriter</span><span>1st place, YoungDogs</span></p>
                 </div>
-            </div>
-            
-
-            <!-- THE VOORWAARTS TIMEZONE -->
-            <div class="item" style="--position: 2">
-                <a href="voorwaarts_timezone.html" class="img-link">
-                    <img class="img" src="../images/web/voorwaarts/main-card.webp" width="1200" height="960" alt="">
-                </a>
-                <div class="overlay-text">
-                    <p>THE VOORWAARTS TIMEZONE<br>[campaign]</p>
+                <div class="item" style="--position: 2">
+                    <a href="never_too_old.html" class="img-link" aria-label="Never Too Old, short film">
+                        <img src="../images/web/foto4-card.webp" width="1200" height="1167" alt="">
+                    </a>
+                    <p class="item-label"><span>Director</span><span>Best Director, BUas Short Film Festival</span></p>
                 </div>
-            </div>
-
-            <!-- NEW YEAR -->
-            <div class="item" style="--position: 3">
-                <a href="new_year.html" class="img-link">
-                    <img class="img" src="../images/web/foto3-card.webp" width="1287" height="960" alt="">
-                </a>
-                <div class="overlay-text">
-                    <p>NEW YEARS EVE<br>[odd media folder]</p>
-                    
+                <div class="item whole" style="--position: 3; --back: #F84141">
+                    <a href="crush_dispatch.html" class="img-link" aria-label="Crush Dispatch, website">
+                        <img src="../images/web/foto5-card.webp" width="1446" height="960" alt="">
+                    </a>
+                    <p class="item-label"><span>Design and copywriting</span><span></span></p>
                 </div>
-            </div>
-
-            <!-- NEVER TOO OLD -->
-            <div class="item"  style="--position: 4">
-                <a href="never_too_old.html" class="img-link">
-                    <img class="img" src="../images/web/foto4-card.webp" width="1200" height="1167" alt="">
-                </a>
-                <div class="overlay-text">
-                    <p>NEVER TOO OLD<br>[short film]</p>
+                <div class="item" style="--position: 4">
+                    <a href="i_wood.html" class="img-link" aria-label="I, Wood: Inside Diederick Kraaijeveld’s Practice, short documentary">
+                        <img src="../images/web/iwood/Photo2-card.webp" width="1285" height="960" alt="">
+                    </a>
+                    <p class="item-label"><span>Director and cinematographer</span><span>Inside Diederick Kraaijeveld’s practice</span></p>
                 </div>
-            </div>
-
-            <!-- CRUSH DISPATCH -->
-            <div class="item" style="--position: 5">
-                <a href="crush_dispatch.html" class="img-link">
-                    <img class="img" src="../images/web/foto5-card.webp" width="1446" height="960" alt="">
-                </a>
-                <div class="overlay-text">
-                    <p>CRUSH DISPATCH<br>[website]</p>
+                <div class="item" style="--position: 5">
+                    <a href="breda_photo.html" class="img-link" aria-label="BredaPhoto x ITP, feature video">
+                        <img src="../images/web/foto1-card.webp" width="1440" height="960" alt="">
+                    </a>
+                    <p class="item-label"><span>Director</span><span>For the International Talent Program</span></p>
                 </div>
-            </div>
-
-            <!-- I WOOD -->
-            <div class="item" style="--position: 6">
-                <a href="i_wood.html" class="img-link">
-                    <img class="img" src="../images/web/iwood/Photo2-card.webp" width="1285" height="960" alt="">
-                </a>
-                <div class="overlay-text">
-                    <p>I, WOOD: INSIDE DIEDERICK KRAAIJEVELD’S PRACTICE<br>[short documentary]</p>
+                <div class="item" style="--position: 6">
+                    <a href="new_year.html" class="img-link" aria-label="New Year’s Eve, odd media folder">
+                        <img src="../images/web/foto3-card.webp" width="1287" height="960" alt="">
+                    </a>
+                    <p class="item-label"><span>Camera and edit</span><span>Shot in 3:2</span></p>
                 </div>
             </div>
         </div>
-    </div>
-    
 
-    <p id="text" aria-hidden="true"></p>
+        <div id="list">
+            <button type="button"><b>The Voorwaarts Timezone</b><span>[campaign]</span></button>
+            <button type="button"><b>Never Too Old</b><span>[short film]</span></button>
+            <button type="button"><b>Crush Dispatch</b><span>[website]</span></button>
+            <button type="button"><b>I, Wood</b><span>[short documentary]</span></button>
+            <button type="button"><b>BredaPhoto x ITP</b><span>[feature video]</span></button>
+            <button type="button"><b>New Year’s Eve</b><span>[odd media folder]</span></button>
+            <i class="ball"></i><i class="ball"></i>
+        </div>
+    </main>
 
-    <script src="../js/portfolio2.js?v=76273932"></script>
-    
+    <script src="../js/menu.js?v=422f942e"></script>
+    <script src="../js/portfolio2.js?v=d398314c"></script>
 </body>
 </html>

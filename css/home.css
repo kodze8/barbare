@@ -2,68 +2,118 @@ html,
 body {
     background-color: var(--blue);
 }
-
 body {
-    position: relative;
     height: 100vh;
     height: 100svh;
     overflow: hidden;
+    color: var(--paper);
 }
 
-#title-container {
-    position: relative;
-    z-index: 1;
-    padding: var(--top) var(--gutter) 0;
+/* The whole screen is the link: you cannot miss the fish */
+#stage {
+    position: absolute;
+    inset: 0;
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    /* The fish follows a finger too */
+    touch-action: pinch-zoom;
+    -webkit-touch-callout: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+#stage:focus-visible {
+    outline-offset: -10px;
+}
+
+/* The greeting fills the screen. "Barbare" is 7 letters of 0.708em */
+#title {
+    --size: min((100vw - 2 * var(--gutter)) / 4.96, 39vh);
+    position: absolute;
+    inset: 0;
+    font-family: var(--font-title);
+    font-size: var(--size);
+    font-weight: normal;
+    line-height: 1;
+    white-space: nowrap;
+}
+#title span {
+    position: absolute;
+    left: calc(var(--gutter) - 0.05em);
+}
+#title span:first-child { top: calc(var(--top) + 0.06em); }
+#title span:last-child { top: calc(var(--top) + 1.2em); }
+
+#fish {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     pointer-events: none;
 }
 
-#title {
-    width: max-content;
-    color: var(--paper);
-    font-family: var(--font-title);
-    font-size: clamp(2rem, 4.5vw, 6rem);
-    line-height: 1.15;
-}
-
-/* The fish sits in the exact middle of the screen */
-#img-container {
+#foot {
     position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
+    inset: auto 0 0;
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 32px;
+    padding: 0 var(--gutter) var(--top);
+    font-family: var(--font-label);
+    font-size: var(--text-link);
+    line-height: 1.35;
+    pointer-events: none;
 }
-#fish-link {
-    display: block;
-    width: clamp(300px, 40vw, 640px);
-    /* The picture has empty space above and below the fish: only the fish is clickable */
-    clip-path: inset(32% 0);
+#foot p { max-width: 25em; }
+#foot nav {
+    display: flex;
+    gap: clamp(18px, 2.6vw, 44px);
+    white-space: nowrap;
 }
-#fish-link:focus-visible {
-    outline-offset: -4px;
-    color: var(--paper);
-}
-#img {
-    display: block;
-    width: 100%;
-    height: auto;
-    transition: transform 0.7s var(--ease);
+#foot a {
+    color: inherit;
+    text-decoration: underline transparent 2px;
+    text-underline-offset: 0.3em;
+    transition: text-decoration-color 0.3s ease;
+    pointer-events: auto;
 }
 @media (hover: hover) {
-    #fish-link:hover #img {
-        transform: translateX(-2.5%);
-    }
+    #foot a:hover { text-decoration-color: currentColor; }
 }
 
-/* Click: the fish and the title swim off the left edge together */
-.leaving #fish-link {
-    animation: swim-fish 1s cubic-bezier(0.55, 0, 0.85, 0.4) forwards;
+/* Upright screens: the greeting opens up and the fish swims in between */
+@media (max-aspect-ratio: 1) {
+    #title span:last-child { top: 55%; }
+    /* "Hi," is 3 letters: as wide as the whole phone */
+    #title span:first-child { font-size: min((100vw - 2 * var(--gutter)) / 2.15, 26vh); }
 }
-.leaving #title {
-    animation: swim-title 1s cubic-bezier(0.55, 0, 0.85, 0.4) forwards;
+@media (max-width: 800px) {
+    #foot {
+        flex-direction: column;
+        align-items: start;
+        gap: 14px;
+        padding-bottom: calc(var(--top) + env(safe-area-inset-bottom));
+    }
+    #foot a { padding: 10px 0; }
 }
-@keyframes swim-fish {
-    to { transform: translateX(calc(-50vw - 50%)); }
+
+/* Click: a whole shoal sweeps the page away */
+#title span,
+#foot {
+    transition: transform 0.75s cubic-bezier(0.6, 0, 0.9, 0.4);
 }
-@keyframes swim-title {
-    to { transform: translateX(calc(-100% - var(--gutter))); }
+.leaving #title span,
+.leaving #foot { transform: translateX(-110vw); }
+.leaving #title span:first-child { transition-delay: 0.25s; }
+.leaving #title span:last-child { transition-delay: 0.33s; }
+.leaving #foot { transition-delay: 0.4s; }
+
+/* Phones: the greeting keeps together at the top, the fish has the sea to itself */
+@media (max-width: 800px) {
+    #title span:first-child { top: calc(var(--top) + 0.1em); font-size: inherit; }
+    #title span:last-child { top: calc(var(--top) + 1.3em); }
+    #foot { gap: 4px; line-height: 1.4; }
+    #foot nav { gap: 24px; }
+    #foot a { padding: 12px 0; }
 }

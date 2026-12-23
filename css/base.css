@@ -31,10 +31,9 @@
     /* Napzer only has letters: digits and punctuation come from the next font */
     --font-text: 'Napzer', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 
-    /* One side margin and one icon size for every page */
+    /* One side margin for every page */
     --gutter: clamp(20px, 3.5vw, 56px);
     --top: clamp(14px, 2vw, 32px);
-    --icon: 40px;
 
     /* Text sizes, growing evenly from phone to desktop */
     --text-small: clamp(0.75rem, 0.7rem + 0.2vw, 0.875rem);
@@ -42,21 +41,6 @@
     --text-body: clamp(1rem, 0.93rem + 0.3vw, 1.25rem);
 
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Phones: smaller icon and links */
-@media (max-width: 700px) {
-    :root {
-        --icon: 32px;
-        --text-link: 0.875rem;
-    }
-    /* The icon looks smaller but stays just as easy to tap */
-    #menu-toggle::after,
-    #close::after {
-        content: '';
-        position: absolute;
-        inset: -8px;
-    }
 }
 
 *,
@@ -79,7 +63,7 @@ body {
     -webkit-tap-highlight-color: transparent;
 }
 
-h1, p, ul {
+h1, h2, p, ul, dl, dd {
     margin: 0;
     padding: 0;
 }
@@ -89,75 +73,209 @@ h1, p, ul {
     outline-offset: 4px;
 }
 
-/* Header: the title is always centred, the icon always in the same corner */
-.page-header {
-    display: grid;
-    grid-template-columns: var(--icon) minmax(0, 1fr) var(--icon);
-    column-gap: 4px;
-    align-items: center;
-    padding: var(--top) var(--gutter) 0;
-}
-.page-header h1 {
-    grid-column: 2;
-    font-family: var(--font-title);
-    font-weight: normal;
-    line-height: 1.15;
-    text-align: center;
-    text-wrap: balance;
-    -webkit-text-stroke: 0.035em currentColor;
-}
-
-/* Text links: the underline fades in while the letters lean over */
-.links a,
-#error-text a {
-    display: inline-block;
-    color: var(--red);
-    text-decoration: underline transparent;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.25em;
-    transition: text-decoration-color 0.3s ease, transform 0.4s var(--ease);
-}
-@media (hover: hover) {
-    .links a:hover,
-    #error-text a:hover {
-        text-decoration-color: currentColor;
-        transform: skewX(-9deg);
-    }
-}
-
-/* Footer */
-#links-container {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 0 var(--gutter);
-    font-family: var(--font-text);
-    font-size: var(--text-link);
-    line-height: 1.6;
-}
-#right {
-    display: flex;
-    gap: clamp(12px, 4vw, 64px);
-}
-#right > div {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+/* Seen by screen readers only */
+.sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
     white-space: nowrap;
 }
-#copy-contaiener {
-    padding: clamp(40px, 6vw, 80px) var(--gutter) 20px;
-    color: var(--red);
-    font-family: var(--font-text);
-    font-size: var(--text-small);
-    text-align: center;
+
+/* ---------- Navigation: the same on every page ---------- */
+
+.nav {
+    position: relative;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: var(--top) var(--gutter);
+    font-family: var(--font-label);
+    font-size: var(--text-link);
+    line-height: 1.2;
+}
+.nav a {
+    color: inherit;
+    text-decoration: none;
+}
+.nav-home {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    white-space: nowrap;
+}
+.nav-home img {
+    width: 76px;
+    height: 25px;
+    object-fit: cover;
+    transition: transform 0.6s var(--ease);
+}
+.nav ul {
+    display: flex;
+    gap: clamp(18px, 2.6vw, 44px);
+    list-style: none;
+}
+.nav li a {
+    display: block;
+    padding: 6px 0;
+    background: linear-gradient(currentColor, currentColor) 0 calc(100% - 3px) / 0 2px no-repeat;
+    transition: background-size 0.45s var(--ease);
+}
+.nav li a[aria-current] {
+    background-size: 100% 2px;
+}
+@media (hover: hover) {
+    .nav li a:hover { background-size: 100% 2px; }
+    .nav-home:hover img { transform: translateX(-8px); }
 }
 
-/* Touch: links get more height so they are easy to tap */
-@media (hover: none) {
-    #links-container {
-        line-height: 2.1;
+#menu-toggle { display: none; }
+
+/* Phones: one button opens and closes a full-screen menu */
+@media (max-width: 800px) {
+    #menu-toggle {
+        position: relative;
+        z-index: 2;
+        display: block;
+        width: 44px;
+        height: 44px;
+        margin: -6px -8px -6px 0;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: inherit;
+        cursor: pointer;
+        transition: color 0.35s ease;
     }
+    #menu-toggle span {
+        position: absolute;
+        left: 9px;
+        right: 9px;
+        top: calc(50% - 1px);
+        height: 2px;
+        background: currentColor;
+        transition: transform 0.45s var(--ease);
+    }
+    #menu-toggle span:nth-child(1) { transform: translateY(-4px); }
+    #menu-toggle span:nth-child(2) { transform: translateY(4px); }
+    .menu-open #menu-toggle { color: var(--red); }
+    .menu-open #menu-toggle span:nth-child(1) { transform: rotate(45deg); }
+    .menu-open #menu-toggle span:nth-child(2) { transform: rotate(-45deg); }
+    .menu-open { overflow: hidden; }
+
+    /* The bar leaves when you read on and returns when you scroll back */
+    .nav {
+        position: sticky;
+        top: 0;
+        background: var(--bar, var(--paper));
+        transition: top 0.4s var(--ease);
+    }
+    .nav-away .nav { top: -90px; }
+
+    /* Links sit low, where the thumb is */
+    #menu {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        display: grid;
+        align-content: end;
+        padding: var(--gutter);
+        background: var(--paper);
+        color: var(--red);
+        clip-path: inset(0 0 100% 0);
+        visibility: hidden;
+        transition: clip-path 0.55s var(--ease), visibility 0s 0.55s;
+    }
+    .menu-open #menu {
+        clip-path: inset(0);
+        visibility: visible;
+        transition: clip-path 0.55s var(--ease), visibility 0s;
+    }
+    #menu ul {
+        display: block;
+        padding-bottom: env(safe-area-inset-bottom);
+        font-size: clamp(1.5rem, min(8.4vw, 9vh), 3rem);
+    }
+    #menu li {
+        border-top: 2px solid currentColor;
+        opacity: 0;
+        transform: translateY(0.6em);
+        transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .menu-open #menu li {
+        opacity: 1;
+        transform: none;
+        transition: opacity 0.4s ease, transform 0.6s var(--ease);
+    }
+    .menu-open #menu li:nth-child(1) { transition-delay: 0.1s; }
+    .menu-open #menu li:nth-child(2) { transition-delay: 0.16s; }
+    .menu-open #menu li:nth-child(3) { transition-delay: 0.22s; }
+    .menu-open #menu li:nth-child(4) { transition-delay: 0.28s; }
+    #menu li a { padding: 0.6em 0; background: none; }
+    #menu li a:active { opacity: 0.5; }
+}
+
+/* ---------- Footer: the first line of the email is already written ---------- */
+
+.footer {
+    padding: 0 var(--gutter) 24px;
+    background: var(--paper);
+    color: var(--red);
+    font-family: var(--font-text);
+    font-size: var(--text-link);
+}
+.footer a { color: inherit; }
+.footer-mail {
+    display: block;
+    padding: clamp(56px, 9vw, 140px) 0 clamp(40px, 6vw, 88px);
+    text-decoration: none;
+}
+.footer-mail span {
+    display: block;
+    margin-bottom: 1em;
+    font-size: var(--text-body);
+}
+.footer-mail strong {
+    display: block;
+    width: max-content;
+    font-family: var(--font-title);
+    /* 11 letters, each 0.708em wide: exactly the width of the page */
+    font-size: calc((100vw - 2 * var(--gutter)) / 7.95);
+    font-weight: normal;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+.footer-mail i {
+    display: inline-block;
+    width: 0.09em;
+    height: 0.95em;
+    margin-left: 0.02em;
+    background: currentColor;
+    vertical-align: -0.08em;
+    animation: caret 1.1s steps(1) infinite;
+}
+@keyframes caret { 50% { opacity: 0; } }
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px clamp(20px, 3vw, 48px);
+}
+.footer-links p { margin-left: auto; }
+.footer-links a {
+    text-decoration: underline transparent 1px;
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color 0.3s ease;
+}
+@media (hover: hover) {
+    .footer-links a:hover { text-decoration-color: currentColor; }
+}
+@media (max-width: 800px) {
+    .footer-links { gap: 0 24px; }
+    .footer-links a { padding: 10px 0; }
+    .footer-links p { width: 100%; margin: 20px 0 0; font-size: var(--text-small); }
 }
 
 /* Pages dissolve into each other instead of flashing */
@@ -167,6 +285,17 @@ h1, p, ul {
 ::view-transition-old(root),
 ::view-transition-new(root) {
     animation-duration: 0.35s;
+}
+/* The picture you clicked grows into the main picture of the next page */
+::view-transition-group(hero) {
+    animation-duration: 0.7s;
+    animation-timing-function: var(--ease);
+}
+::view-transition-old(hero),
+::view-transition-new(hero) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 @media (prefers-reduced-motion: reduce) {
     *,
@@ -180,4 +309,44 @@ h1, p, ul {
     ::view-transition-new(*) {
         animation: none !important;
     }
+}
+
+/* A ball on a line: shows where you are, here and in the picture strips */
+.ball {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border-radius: 50%;
+    background: currentColor;
+    pointer-events: none;
+    will-change: transform;
+}
+
+/* ---------- Phone sizes: one small scale for every page ----------
+   26-34 names, 19 opening line, 16 reading, 14 details, 44 for anything you tap */
+@media (max-width: 800px) {
+    :root {
+        --gutter: 20px;
+        --top: 12px;
+        --text-small: 0.75rem;
+        --text-link: 0.875rem;
+        --text-body: 1rem;
+        --phone-name: min((100vw - 2 * var(--gutter)) / 13.5, 2.5rem);
+    }
+    .nav-home { gap: 10px; font-size: 0.9375rem; }
+    .nav-home img { width: 56px; height: 18px; }
+    #menu ul { font-size: 1.5rem; }
+    #menu li a { padding: 0.75em 0; }
+    .ball { width: 14px; height: 14px; margin: -7px 0 0 -7px; }
+
+    .footer { padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+    .footer-mail { padding: 44px 0 20px; }
+    .footer-mail span { margin-bottom: 0.4em; font-size: 0.875rem; }
+    .footer-links { align-items: center; gap: 0 24px; }
+    .footer-links a:first-child { width: 100%; }
+    .footer-links a { padding: 12px 0; }
+    .footer-links p { width: auto; margin: 0 0 0 auto; }
 }

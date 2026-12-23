@@ -1,83 +1,55 @@
 html,
 body {
     background-color: var(--paper);
+    color: var(--red);
 }
-
 body {
-    /* Picture and text share the same left and right edges */
-    --column: min(100vw - 2 * var(--gutter), 1000px);
-    --space: clamp(36px, 6vw, 88px);
+    --space: clamp(56px, 9vw, 140px);
     overflow-x: hidden;
 }
 
-.page-header {
-    color: var(--red);
-    align-items: start;
-}
-.page-header h1 {
-    align-self: center;
-    font-size: clamp(0.8rem, min(3.75vw, 0.75rem + 0.95vw), 1.75rem);
-    letter-spacing: -0.03em;
-}
+/* ---------- Name ---------- */
 
-/* Close: same corner and size as the menu button on the portfolio page */
-#close {
-    position: relative;
-    grid-column: 3;
-    width: var(--icon);
-    height: var(--icon);
-    justify-self: end;
-    background-color: rgba(195, 6, 6, 0.4);
-    color: var(--red);
-    transition: background-color 0.35s ease, color 0.35s ease;
+.title {
+    padding: 0 var(--gutter);
+    font-family: var(--font-title);
+    /* 10 letters of 0.708em fill the page; longer words set their own --letters */
+    font-size: min((100vw - 2 * var(--gutter)) / (0.71 * var(--letters, 10)), 30vh);
+    font-weight: normal;
+    line-height: 1.05;
+    white-space: nowrap;
 }
-.close-symbol {
-    position: absolute;
-    inset: 0;
-    transition: transform 0.6s var(--ease);
+.title span { display: block; margin-left: -0.05em; }
+.title span:nth-child(2) { width: max-content; margin: 0 -0.05em 0 auto; }
+
+/* What it is, her role, prizes: everything you need in one look */
+.facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px clamp(24px, 5vw, 88px);
+    padding: clamp(16px, 2vw, 32px) var(--gutter) clamp(16px, 1.6vw, 24px);
+    font-family: var(--font-label);
+    font-size: var(--text-link);
+    line-height: 1.35;
 }
-.close-symbol::before,
-.close-symbol::after {
-    content: '';
-    position: absolute;
-    left: calc(50% - 8px);
-    top: calc(50% - 1px);
-    width: 16px;
-    height: 2px;
-    background: currentColor;
-    transform: rotate(45deg);
-}
-.close-symbol::after {
-    transform: rotate(-45deg);
-}
-@media (hover: hover) {
-    #close:hover {
-        background-color: var(--red);
-        color: var(--paper);
-    }
-    #close:hover .close-symbol {
-        transform: rotate(90deg);
-    }
-}
+.facts .prize { margin-left: auto; }
 
 /* ---------- Main picture or video ---------- */
 
-#video-container {
+.hero {
     position: relative;
-    width: var(--column);
-    margin: clamp(24px, 4vw, 56px) auto 0;
-}
-#video-container > a {
     display: block;
+    margin: 0 var(--gutter);
+    color: var(--red);
+    view-transition-name: hero;
 }
-#video {
+.hero img {
     display: block;
     width: 100%;
     height: auto;
 }
-.video-wrapper {
-    cursor: pointer;
-}
+.video-wrapper { cursor: pointer; }
+
 /* The player takes exactly the place of the picture, so nothing jumps */
 .responsive-video {
     position: absolute;
@@ -92,170 +64,255 @@ body {
     from { opacity: 0; }
 }
 
-.play-button {
+/* Always visible, so it is clear what a click does */
+.action {
     position: absolute;
-    top: 50%;
-    left: 50%;
-    width: clamp(60px, 6vw, 80px);
-    aspect-ratio: 1;
-    padding: 0;
+    left: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    padding: 0.7em 1.1em 0.7em 0;
     border: 0;
-    border-radius: 50%;
-    background-color: var(--paper);
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.9);
+    background: var(--paper);
+    color: var(--red);
+    font-family: var(--font-label);
+    font-size: clamp(1.125rem, 2vw, 2rem);
+    line-height: 1.1;
+    text-decoration: none;
     cursor: pointer;
-    transition: opacity 0.4s ease, transform 0.6s var(--ease);
+    transition: padding 0.5s var(--ease);
 }
-.play-button::before {
-    content: '';
-    position: absolute;
-    inset: 32% 28% 32% 38%;
-    background: #000;
-    clip-path: polygon(0 0, 100% 50%, 0 100%);
-}
-.play-button:focus-visible {
-    opacity: 0.85;
-}
-
-.download-text {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    padding: 0.6em 1.1em;
-    border-radius: 5px;
-    background: rgba(236, 236, 236, 0.92);
-    color: var(--red);
-    font-family: var(--font-text);
-    font-size: clamp(1rem, 1.6vw, 1.4rem);
-    white-space: nowrap;
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.95);
-    transition: opacity 0.4s ease, transform 0.6s var(--ease);
-}
-
+.action svg { width: 0.8em; height: 0.8em; fill: currentColor; }
 @media (hover: hover) {
-    .video-wrapper:hover .play-button {
-        opacity: 0.85;
-        transform: translate(-50%, -50%);
-    }
-    #video-container:hover .download-text {
-        opacity: 1;
-        transform: translate(-50%, -50%);
-    }
-}
-/* Touch has no hover, so always show what can be tapped */
-@media (hover: none) {
-    .play-button {
-        opacity: 0.85;
-        transform: translate(-50%, -50%);
-    }
-    .download-text {
-        opacity: 1;
-        transform: translate(-50%, -50%);
-    }
+    .hero:hover .action { padding-right: 2.6em; }
 }
 
-/* For a pale picture with something in the middle: a red label at the bottom */
-.download-text.at-bottom {
-    top: auto;
-    bottom: 3%;
-    translate: 0 50%;
-    margin-bottom: 0.9em;
-    background: var(--red);
-    color: var(--paper);
-}
+/* ---------- Story ---------- */
 
-/* ---------- Text ---------- */
-
-#text-container {
+.story {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: clamp(32px, 4vw, 56px);
-    width: var(--column);
-    margin: var(--space) auto 0;
-    color: var(--red);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    padding: var(--space) var(--gutter);
     font-family: var(--font-text);
+}
+.story p {
+    grid-column: 6 / -1;
+    max-width: 38em;
     font-size: var(--text-body);
+    line-height: 1.5;
+    text-wrap: pretty;
+}
+.story p + p { margin-top: 1.5em; }
+.story .lead {
+    grid-column: 3 / -1;
+    max-width: 27em;
+    font-size: clamp(1.375rem, 0.9rem + 1.75vw, 2.75rem);
+    line-height: 1.25;
+}
+
+/* ---------- Pictures: rows of one height, nothing cropped ---------- */
+
+.stills {
+    display: grid;
+    gap: clamp(8px, 1vw, 16px);
+    padding: 0 var(--gutter);
+}
+.row {
+    display: flex;
+    gap: inherit;
+}
+.row img {
+    display: block;
+    /* --r is the picture's width divided by its height */
+    flex: var(--r) 1 0;
+    width: 0;
+    min-width: 0;
+    height: auto;
+    aspect-ratio: var(--r);
+    background: rgba(195, 6, 6, 0.08);
+}
+
+.strip-line { position: relative; }
+@media (min-width: 801px) {
+    .strip-line { display: none; }
+}
+
+/* ---------- Credits ---------- */
+
+.credits {
+    padding: var(--space) var(--gutter);
+    font-family: var(--font-text);
+    font-size: var(--text-link);
     line-height: 1.45;
 }
-#second {
-    text-align: justify;
-    hyphens: auto;
-    -webkit-hyphens: auto;
+.credits dl {
+    columns: 3 260px;
+    column-gap: clamp(24px, 4vw, 64px);
 }
-
-/* Credits above the description, in one column, on every screen */
-#text-container.credits-on-top {
-    grid-template-columns: minmax(0, 46rem);
-    gap: 1.45em;
+.credits div {
+    break-inside: avoid;
+    padding: 0.55em 0;
 }
-.credits-on-top #second {
-    order: 0;
-    text-align: left;
-    hyphens: manual;
-    -webkit-hyphens: manual;
-}
+.credits dt { font-family: var(--font-label); }
 
-.award {
-    margin-top: 2.4em;
-    color: #D04545; /* the site's red, slightly lighter */
-}
+/* ---------- Next project ---------- */
 
-/* ---------- Moving photo strip ---------- */
-
-#images {
-    margin-top: var(--space);
+.next {
+    position: relative;
+    display: grid;
+    place-items: center;
     overflow: hidden;
+    height: min(62vw, 88vh);
+    background: var(--blue);
+    color: var(--paper);
+    text-decoration: none;
 }
-/* image_slide.js adds one exact copy of the photos, so moving by half the
-   strip lands on an identical picture and the loop has no visible join */
-#images-slide {
-    display: flex;
-    width: max-content;
+.next-name {
+    position: absolute;
+    inset: clamp(12px, 1.5vw, 24px) var(--gutter);
+    font-family: var(--font-title);
+    font-size: min((100vw - 2 * var(--gutter)) / 7.1, 27vh);
+    line-height: 1.05;
+    white-space: nowrap;
 }
-#images-slide.moving {
-    animation: slide calc(var(--count) * 10s) linear infinite;
+.next-name span { position: absolute; }
+.next-name span:first-child { top: 0; left: -0.05em; }
+.next-name span:last-child { right: -0.05em; bottom: 0; }
+.next img {
+    position: relative;
+    width: min(38vw, 62vh);
+    height: auto;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+    border-radius: 6px;
+    transition: transform 0.8s var(--ease);
 }
-@keyframes slide {
-    to { transform: translateX(-50%); }
+.next p {
+    position: absolute;
+    left: var(--gutter);
+    bottom: clamp(16px, 2vw, 32px);
+    font-family: var(--font-label);
+    font-size: var(--text-link);
 }
-#images-slide img {
-    display: block;
-    flex: none;
-    width: auto;
-    height: clamp(170px, 17vw, 320px);
-}
-@media (prefers-reduced-motion: reduce) {
-    #images { overflow-x: auto; }
-    #images-slide.moving { animation: none; }
-}
-
-#links-container {
-    margin-top: var(--space);
+.next:focus-visible { outline-offset: -8px; }
+@media (hover: hover) {
+    .next:hover img { transform: scale(1.06); }
 }
 
 /* ---------- Phones ---------- */
 
-@media (max-width: 700px) {
-    body {
-        --text-body: 0.875rem;
+@media (max-width: 800px) {
+    .facts { display: grid; padding-bottom: 20px; }
+    .facts .prize { margin-left: 0; }
+    .hero { margin: 0; }
+    .action { padding-left: var(--gutter); }
+    .story p,
+    .story .lead { grid-column: 1 / -1; }
+    /* The pictures become one strip to swipe, with the ball underneath */
+    .stills {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        padding: 0 var(--gutter);
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
     }
-    .download-text {
-        font-size: 0.875rem;
+    .stills::-webkit-scrollbar { display: none; }
+    .row { display: contents; }
+    .row img {
+        flex: none;
+        width: 84vw;
+        scroll-snap-align: center;
     }
-    /* The picture runs edge to edge */
-    #video-container {
-        width: 100%;
+    .strip-line {
+        position: relative;
+        height: 2px;
+        margin: 36px calc(var(--gutter) + 10px) 0;
+        background: linear-gradient(currentColor, currentColor) center / calc(100% + 20px) 2px no-repeat;
     }
-    /* One column, what the project is about first, credits after */
-    #text-container {
-        grid-template-columns: 1fr;
+    .action { padding-block: 0.8em; font-size: 1.25rem; }
+    .hero:active .action,
+    .next:active img { opacity: 0.8; }
+    .credits dl { columns: auto; }
+    .next { height: 112vw; }
+    .next img { width: 62vw; }
+    .next p { bottom: auto; top: calc(1.05em + 15vw + 12px); }
+}
+
+/* ---------- Phone sizes ---------- */
+
+@media (max-width: 800px) {
+    body { --space: 40px; }
+    .title {
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: 0.6em;
+        padding-top: 8px;
+        font-size: min((100vw - 2 * var(--gutter)) / 10, 3rem);
+        line-height: 1.1;
     }
-    #second {
-        order: -1;
-        text-align: left;
-        hyphens: manual;
-        -webkit-hyphens: manual;
+    .title.one-word { column-gap: 0; }
+    .title span,
+    .title span:nth-child(2) { width: auto; margin: 0; }
+    .title span:first-child { margin-left: -0.05em; }
+
+    .facts {
+        display: flex;
+        gap: 2px 14px;
+        padding-top: 8px;
+        padding-bottom: 16px;
+        line-height: 1.45;
     }
+    /* One tidy line: what it is and her role. The rest is in the credits */
+    .facts .extra { display: none; }
+    .facts .prize { width: 100%; }
+
+    .action {
+        gap: 0.5em;
+        padding: 14px 18px 14px var(--gutter);
+        font-size: 0.9375rem;
+    }
+
+    .story .lead { font-size: 1.1875rem; line-height: 1.4; }
+    .story p { line-height: 1.5; }
+    .story p + p { margin-top: 1em; }
+
+    .stills { gap: 8px; }
+    .row img { width: 80vw; border-radius: 4px; }
+    .strip-line { margin-top: 24px; }
+
+    .credits dl {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px 20px;
+    }
+    .credits div { padding: 0; }
+    .credits .wide { grid-column: 1 / -1; }
+
+    /* Next project: a row to tap, not another full screen */
+    .next {
+        grid-template-columns: 38vw 1fr;
+        gap: 18px;
+        place-items: center start;
+        height: auto;
+        padding: 20px var(--gutter);
+    }
+    .next-name { display: none; }
+    .next img { width: 100%; border-radius: 4px; }
+    .next p { position: static; line-height: 1.4; }
+    .next p b {
+        display: block;
+        margin-top: 2px;
+        font-family: var(--font-title);
+        font-size: 1.375rem;
+        font-weight: normal;
+        line-height: 1.15;
+    }
+}
+@media (min-width: 801px) {
+    .next p b { font-weight: inherit; }
 }

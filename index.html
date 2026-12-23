@@ -3,36 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hello Barbare</title>
+    <title>Hi, Barbare</title>
+    <meta name="description" content="Barbare Saikodze. From Tbilisi, Georgia. Films, prints, sights.">
+    <meta property="og:title" content="Hi, Barbare">
+    <meta property="og:description" content="Barbare Saikodze. From Tbilisi, Georgia. Films, prints, sights.">
+    <meta property="og:image" content="https://hellobarbare.com/images/web/share/home.jpg">
+    <meta property="og:url" content="https://hellobarbare.com/">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="./images/web/sardine-icon.png" type="image/png">
-
     <link rel="preload" href="./fonts/Merchant.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="./fonts/rooms.woff2" as="font" type="font/woff2" crossorigin>
     <meta name="theme-color" content="#1E12C7">
-    <link rel="stylesheet" href="./css/base.css?v=6d3e63e6">
-    <link rel="stylesheet" href="./css/home.css?v=868fdc94"> 
-
-    <!-- Fetch the portfolio page's pictures ahead of the click -->
-    <link rel="prefetch" href="./images/web/foto1-card.webp" as="image">
+    <link rel="stylesheet" href="./css/base.css?v=3dbb8bbc">
+    <link rel="stylesheet" href="./css/home.css?v=f9b33bff">
     <link rel="prefetch" href="./images/web/voorwaarts/main-card.webp" as="image">
-    <link rel="prefetch" href="./images/web/foto3-card.webp" as="image">
     <link rel="prefetch" href="./images/web/foto4-card.webp" as="image">
     <link rel="prefetch" href="./images/web/foto5-card.webp" as="image">
     <link rel="prefetch" href="./images/web/iwood/Photo2-card.webp" as="image">
+    <link rel="prefetch" href="./images/web/foto1-card.webp" as="image">
+    <link rel="prefetch" href="./images/web/foto3-card.webp" as="image">
 </head>
-
 <body>
-    <div id="title-container">
-        <h1 id="title">Hi, Barbare</h1>
-    </div>
-   
-    <div id="img-container">
-        <a id="fish-link" href="./pages/portfolio.html" aria-label="Open the portfolio">
-            <img id="img" src="./images/web/sardine.webp" width="1080" height="810" fetchpriority="high" alt="">
-        </a>
+    <a id="stage" href="./pages/portfolio.html" aria-label="Hi, Barbare. Open the portfolio">
+        <h1 id="title"><span>Hi,</span> <span>Barbare</span></h1>
+        <canvas id="fish"></canvas>
+    </a>
+
+    <div id="foot">
+        <p>From Tbilisi, Georgia. Experimenter, music enthusiast, lover of fonts, frames and funk. Raised on curiosity and carbs.</p>
+        <nav>
+            <a href="./pages/portfolio.html">films, prints, sights</a>
+            <a href="./images/cv.pdf?v=60657814">Resume</a>
+            <a href="mailto:barbaresaikodze@gmail.com">Get in touch</a>
+        </nav>
     </div>
 
-    <script src="./js/home.js?v=d31e3b21"></script>
+    <script src="./js/fish.js?v=30b0848d"></script>
+    <script src="./js/home.js?v=2a31ca98"></script>
 </body>
-
-</html> 
-
+</html>

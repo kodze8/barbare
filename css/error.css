@@ -1,60 +1,117 @@
 html,
 body {
     background-color: var(--paper);
-}
-
-body {
-    /* The size of "404". It is 1.69 times as wide as it is tall, and the
-       longest line of text below is sized to be exactly that wide too. */
-    --size: min((100vw - 2 * var(--gutter)) / 1.69, 36vh, 20rem);
-    display: grid;
-    grid-template-rows: minmax(0, 1fr) auto auto;
-}
-
-#body {
-    align-self: center;
-    justify-self: center;
-    width: calc(1.69 * var(--size));
-    padding: var(--gutter) 0;
     color: var(--red);
 }
+body { overflow-x: hidden; }
 
+/* The page people click hoping for dirt: nothing found.
+   It takes the whole first screen; only a thin blue edge says "there is more" */
+.nav {
+    position: absolute;
+    inset: 0 0 auto;
+}
+#top {
+    /* "404" is 1.69 times as wide as it is tall */
+    --size: min((100vw - 2 * var(--gutter)) / 1.69, 44vh);
+    display: grid;
+    align-content: center;
+    min-height: calc(100vh - 20px);
+    min-height: calc(100svh - 20px);
+    padding: 84px 0 48px;
+}
 #error {
+    position: relative;
+    width: max-content;
+    margin: 0 auto;
     font-family: 'Marvin', sans-serif;
     font-size: var(--size);
     font-weight: normal;
-    line-height: 0.8;
+    line-height: 0.84;
     white-space: nowrap;
 }
-
 #error-text {
-    display: grid;
-    gap: 1em;
-    margin-top: calc(0.12 * var(--size));
+    width: min(1.69 * var(--size), 100vw - 2 * var(--gutter));
+    margin: clamp(20px, 3vh, 36px) auto 0;
     font-family: var(--font-title);
-    font-size: max(0.9375rem, 0.0505 * var(--size));
+    font-size: max(1rem, 0.047 * var(--size));
     line-height: 1.35;
 }
 
-/* Always underlined, so it is clear these can be clicked */
-#error-text a {
-    text-decoration-color: currentColor;
+/* ---------- Reasons to ---------- */
+
+#reasons {
+    padding: clamp(40px, 7vw, 110px) var(--gutter);
+    background: var(--blue);
+    color: var(--paper);
+}
+#reasons h2 {
+    font-family: var(--font-title);
+    font-size: clamp(2.25rem, 6.6vw, 7rem);
+    font-weight: normal;
+    line-height: 1.1;
+    text-wrap: balance;
+}
+#reasons ul {
+    margin-top: clamp(28px, 4.5vw, 72px);
+    list-style: none;
+    font-family: var(--font-label);
+}
+#reasons li {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 4px 24px;
+    align-items: baseline;
+    padding: clamp(14px, 1.5vw, 24px) 0;
+    border-top: 2px solid currentColor;
+    font-size: clamp(1.25rem, 0.9rem + 1.5vw, 2.25rem);
+    line-height: 1.15;
+}
+#reasons li span {
+    font-family: var(--font-text);
+    font-size: var(--text-body);
+    line-height: 1.4;
+}
+#reasons a {
+    color: inherit;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
 }
 
-/* Phones: a modest 404 with small text, together in the middle */
-@media (max-width: 700px) {
-    body {
-        --size: 6.5rem;
-    }
-    #body {
-        width: min(100vw - 2 * var(--gutter), 18.5rem);
-    }
-    #error {
-        text-align: center;
-    }
+#bio {
+    display: grid;
+    gap: 1.2em;
+    padding: clamp(56px, 9vw, 140px) var(--gutter) 0;
+    font-family: var(--font-text);
+    font-size: clamp(1.25rem, 0.9rem + 1.3vw, 2.125rem);
+    line-height: 1.32;
+}
+#bio p { max-width: 30em; text-wrap: pretty; }
+@media (min-width: 801px) {
+    #bio { padding-left: calc(var(--gutter) + 16.6vw); }
+}
+@media (max-width: 800px) {
+    #reasons li { grid-template-columns: 1fr; }
+}
+
+/* Phones: the sentence breaks once, and its long half is as wide as the 404 */
+@media (max-width: 800px) {
+    .nav { position: fixed; }
+    #top { --size: min(76vw / 1.69, 44vh); }
     #error-text {
-        margin-top: 1.5rem;
-        font-size: 0.8125rem;
-        line-height: 1.45;
+        width: calc(1.69 * var(--size));
+        font-size: calc(1.69 * var(--size) / 19.75);
+        white-space: nowrap;
     }
+    #error-text span { display: block; }
+}
+
+@media (max-width: 800px) {
+    #top { --size: min(68vw / 1.69, 40vh); }
+    #reasons { padding-block: 40px 28px; }
+    #reasons h2 { font-size: min((100vw - 2 * var(--gutter)) / 13.5, 2.5rem); line-height: 1.2; }
+    #reasons ul { margin-top: 20px; }
+    #reasons li { gap: 2px; padding: 12px 0; font-size: 1.0625rem; line-height: 1.3; }
+    #reasons li span { font-size: 0.875rem; }
+    #bio { gap: 1em; padding-top: 40px; font-size: 1.0625rem; line-height: 1.5; }
 }
