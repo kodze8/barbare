@@ -3,15 +3,14 @@ const canvas = document.getElementById('fish');
 const ctx = canvas.getContext('2d');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const LEAVE_TIME = 1250;    // ms from the click to the next page
+const LEAVE_TIME = 1300;    // ms from the click to the next page
 const WAIT = 2500;          // ms without the mouse before the fish wanders off
 
 let size = fitCanvas(canvas);
-let fish, shoal, leaving, pointer, last;
+let fish, leaving, pointer, last;
 
 function reset() {
     leaving = 0;
-    shoal = [];
     pointer = null;
     last = 0;
     document.body.classList.remove('leaving');
@@ -40,7 +39,7 @@ function goal(now) {
 function swim(now, dt) {
     const width = fishWidth();
     if (leaving) {
-        fish.vx -= size.width * 5 * dt;
+        fish.vx -= size.width * 1.5 * dt; // gently picks up speed
         fish.vy *= 0.9;
         fish.heading = 1;
     } else {
@@ -58,30 +57,11 @@ function swim(now, dt) {
     drawFish(ctx, { ...fish, width, tilt: -dive * fish.heading, slice: 5 });
 }
 
-function makeShoal() {
-    const count = size.width < 700 ? 16 : 26;
-    shoal = Array.from({ length: count }, (_, i) => {
-        const depth = i / count; // far and small first, near and big last
-        return {
-            x: size.width * (1.15 + Math.random() * 0.75),
-            y: size.height * ((i * 0.618) % 1),
-            width: fishWidth() * (0.35 + depth * 0.85),
-            speed: size.width * (1.9 + depth * 0.8 + Math.random() * 0.3),
-            phase: Math.random() * 6,
-        };
-    });
-}
-
 function frame(now) {
     const dt = Math.min((now - (last || now)) / 1000, 0.05);
     last = now;
     ctx.clearRect(0, 0, size.width, size.height);
     swim(now, dt);
-    shoal.forEach((one) => {
-        one.x -= one.speed * dt;
-        one.phase += 20 * dt;
-        drawFish(ctx, { ...one, slice: 15 });
-    });
     if (!calm) requestAnimationFrame(frame);
 }
 
@@ -113,7 +93,6 @@ stage.addEventListener('click', (e) => {
     e.preventDefault();
     if (leaving) return;
     leaving = 1;
-    makeShoal();
     document.body.classList.add('leaving');
     setTimeout(() => { location.href = stage.href; }, LEAVE_TIME);
 });
