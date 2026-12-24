@@ -28,3 +28,8 @@ window.addEventListener('scroll', () => {
     document.body.classList.toggle('nav-away', now > lastScroll && now > 120 && !menuIsOpen());
     lastScroll = now;
 }, { passive: true });
+
+// Old links ending in .html still work; show the short address instead
+if (/\.html$/.test(location.pathname)) {
+    history.replaceState(history.state, '', location.pathname.replace(/(index)?\.html$/, '') + location.search + location.hash);
+}

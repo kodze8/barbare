@@ -100,3 +100,8 @@ stage.addEventListener('click', (e) => {
 // Coming back with the Back button: put everything back in place
 addEventListener('pageshow', (e) => { if (e.persisted) reset(); });
 reset();
+
+// Old links ending in .html still work; show the short address instead
+if (/\.html$/.test(location.pathname)) {
+    history.replaceState(history.state, '', location.pathname.replace(/(index)?\.html$/, '') + location.search + location.hash);
+}
