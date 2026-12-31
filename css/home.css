@@ -26,9 +26,11 @@ body {
     outline-offset: -10px;
 }
 
-/* The greeting fills the screen. "Barbare," is 8 letters of 0.708em; the comma leaves some of its room empty */
+/* The greeting fills the screen. "Barbare," is 8 letters of 0.708em; the comma sits close, so the letters can be larger */
 #title {
-    --size: min((100vw - 2 * var(--gutter)) / 5.5, 39vh);
+    --size: min((100vw - 2 * var(--gutter)) / 5.13, 36vh);
+    /* Part of the spare height goes above the greeting, to bring it nearer the text below */
+    --drop: max(0px, (100vh - 2.3 * var(--size) - 90px) * 0.2);
     position: absolute;
     inset: 0;
     font-family: var(--font-title);
@@ -41,8 +43,12 @@ body {
     position: absolute;
     left: calc(var(--gutter) - 0.05em);
 }
-#title span:first-child { top: calc(var(--top) + 0.06em); }
-#title span:last-child { top: calc(var(--top) + 1.2em); }
+#title b {
+    margin-left: -0.22em;
+    font-weight: inherit;
+}
+#title span:first-child { top: calc(var(--top) + 0.06em + var(--drop)); }
+#title span:last-child { top: calc(var(--top) + 1.2em + var(--drop)); }
 
 #fish {
     position: absolute;
@@ -84,6 +90,7 @@ body {
 
 /* Upright screens: the greeting opens up and the fish swims in between */
 @media (max-aspect-ratio: 1) {
+    #title { --drop: 0px; }
     #title span:last-child { top: 55%; }
     /* "Hi" stands larger above the name */
     #title span:first-child { font-size: min((100vw - 2 * var(--gutter)) / 2.15, 26vh); }
