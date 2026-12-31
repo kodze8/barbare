@@ -196,6 +196,16 @@ body {
     font-family: var(--font-label);
     font-size: var(--text-link);
 }
+/* Halfway down the left side: clear of both big words and of the picture */
+@media (min-width: 801px) {
+    .next p {
+        top: 50%;
+        bottom: auto;
+        line-height: 1.35;
+        transform: translateY(-50%);
+    }
+    .next p b { display: block; }
+}
 .next:focus-visible { outline-offset: -8px; }
 @media (hover: hover) {
     .next:hover img { transform: scale(1.06); }
