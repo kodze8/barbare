@@ -26,9 +26,9 @@ body {
     outline-offset: -10px;
 }
 
-/* The greeting fills the screen. "Barbare" is 7 letters of 0.708em */
+/* The greeting fills the screen. "Barbare," is 8 letters of 0.708em; the comma leaves some of its room empty */
 #title {
-    --size: min((100vw - 2 * var(--gutter)) / 4.96, 39vh);
+    --size: min((100vw - 2 * var(--gutter)) / 5.5, 39vh);
     position: absolute;
     inset: 0;
     font-family: var(--font-title);
@@ -85,7 +85,7 @@ body {
 /* Upright screens: the greeting opens up and the fish swims in between */
 @media (max-aspect-ratio: 1) {
     #title span:last-child { top: 55%; }
-    /* "Hi," is 3 letters: as wide as the whole phone */
+    /* "Hi" stands larger above the name */
     #title span:first-child { font-size: min((100vw - 2 * var(--gutter)) / 2.15, 26vh); }
 }
 @media (max-width: 800px) {
